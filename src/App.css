@@ -2,6 +2,123 @@
   text-align: center;
 }
 
+/* ==== Styles thêm để giống giao diện trong đề bài ==== */
+.app-layout {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 70px;
+}
+
+.top-nav {
+  background: #222;
+  padding: 12px 20px;
+  text-align: left;
+}
+.top-nav a {
+  color: #fff;
+  margin-right: 20px;
+  text-decoration: none;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.title-banner {
+  background: #222;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.bottom-buttons {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.quiz-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.quiz-nav button {
+  padding: 6px 14px;
+}
+
+.btn-cyan {
+  background: #17a2b8;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-cyan:hover {
+  background: #138496;
+}
+
+.overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.overview-box {
+  padding: 10px 16px;
+  border-radius: 4px;
+  text-align: center;
+}
+.answered-box {
+  background: #d4edda; /* đã trả lời -> xanh */
+}
+.not-answered-box {
+  background: #f8d7da; /* chưa trả lời -> đỏ */
+}
+
+.result-box {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+.correct-box {
+  background: #d4edda;
+}
+.wrong-box {
+  background: #f8d7da;
+}
+.result-options {
+  margin: 8px 0;
+}
+.result-option-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.right-answer {
+  background: #e2e3e5;
+  padding: 6px 10px;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;

@@ -8,6 +8,7 @@ import "./App.css";
 const Home = lazy(() => import("./pages/Home"));
 const ProductList = lazy(() => import("./pages/ProductList"));
 const About = lazy(() => import("./pages/About"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 
 function App() {
   // BẮT BUỘC ĐẶT Ở ĐÂY: Lấy tổng số sản phẩm từ Redux store
@@ -19,7 +20,7 @@ function App() {
         <div className="container">
           <Link className="navbar-brand" to="/">
             Laptop Store{" "}
-            {/* <span className="badge bg-danger ms-2">Kho: {totalProducts}</span> */}
+            <span className="badge bg-danger ms-2">Kho: {totalProducts}</span>
           </Link>
           <div className="navbar-nav">
             <Link className="nav-link" to="/">
@@ -40,6 +41,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<ProductList />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </Suspense>

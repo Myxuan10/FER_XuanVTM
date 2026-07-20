@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setTotalCount } from "../redux/productSlice";
 
 const ProductList = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const dispatch = useDispatch();
 
   // State quản lý dữ liệu của Form "Add Product"
   const [newProduct, setNewProduct] = useState({
@@ -25,6 +28,7 @@ const ProductList = () => {
       .get("http://localhost:5000/products")
       .then((response) => {
         setProducts(response.data);
+        dispatch(setTotalCount(response.data.length)); // Gửi tổng số đếm được lên Navbar
         setLoading(false);
       })
       .catch((err) => {
@@ -33,21 +37,86 @@ const ProductList = () => {
       });
   };
 
+  //   // Xử lý khi người dùng gõ vào các ô input
+  //   const handleInputChange = (e) => {
+  //     const { name, value } = e.target;
+  //     setNewProduct({ ...newProduct, [name]: value });
+  //   };
   // Xử lý khi người dùng gõ vào các ô input
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setNewProduct({ ...newProduct, [name]: value });
+
+    // Kiểm tra nếu ô đang nhập là Giá tiền (price hoặc currentPrice)
+    if (name === "price" || name === "currentPrice") {
+      // 1. Lọc bỏ toàn bộ chữ cái và các ký tự đặc biệt, chỉ giữ lại số
+      const onlyNumbers = value.replace(/\D/g, "");
+
+      // 2. Dùng biểu thức chính quy (Regex) để chèn dấu chấm vào mỗi 3 chữ số
+      const formattedPrice = onlyNumbers.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+      // 3. Cập nhật vào state
+      setNewProduct({ ...newProduct, [name]: formattedPrice });
+    } else {
+      // Nếu là các ô khác (Tên, Mô tả) thì cập nhật bình thường
+      setNewProduct({ ...newProduct, [name]: value });
+    }
   };
 
   // Hàm gọi API thêm sản phẩm mới
+  //   const handleAddProduct = (e) => {
+  //     e.preventDefault();
+  //     axios
+  //       .post("http://localhost:5000/products", newProduct)
+  //       .then((response) => {
+  //         const updatedProducts = [...products, response.data];
+  //         setProducts(updatedProducts);
+  //         dispatch(setTotalCount(updatedProducts.length)); // Cập nhật lại kho khi Thêm
+  //         setNewProduct({
+  //           name: "",
+  //           description: "",
+  //           price: "",
+  //           currentPrice: "",
+  //           image: "laptop1.png",
+  //         });
+  //       })
+  //       .catch((err) => alert("Lỗi khi thêm sản phẩm!"));
+  //   };
+  // Hàm gọi API thêm sản phẩm mới
   const handleAddProduct = (e) => {
-    e.preventDefault(); // Ngăn trình duyệt reload lại trang khi submit
+    e.preventDefault();
+
+    // --- BẮT ĐẦU PHẦN BẮT LỖI (VALIDATION) ---
+    // 1. Chống nhập khoảng trắng (space)
+    if (!newProduct.name.trim() || !newProduct.description.trim()) {
+      alert("Tên và mô tả không được chỉ chứa khoảng trắng!");
+      return; // Dừng lại, không chạy API
+    }
+
+    // 2. Ép kiểu giá tiền phải là số (bỏ qua dấu chấm nếu có)
+    const rawPrice = newProduct.price.replace(/\./g, "");
+    const rawCurrentPrice = newProduct.currentPrice.replace(/\./g, "");
+
+    if (isNaN(rawPrice) || isNaN(rawCurrentPrice)) {
+      alert("Giá tiền và Giá khuyến mãi phải là số hợp lệ!");
+      return;
+    }
+
+    if (Number(rawPrice) <= 0 || Number(rawCurrentPrice) <= 0) {
+      alert("Giá tiền phải lớn hơn 0!");
+      return;
+    }
+
+    if (Number(rawCurrentPrice) > Number(rawPrice)) {
+      alert("Giá khuyến mãi không được lớn hơn Giá gốc!");
+      return;
+    }
+
     axios
       .post("http://localhost:5000/products", newProduct)
       .then((response) => {
-        // Cập nhật state danh sách ngay lập tức để UI hiển thị sản phẩm mới
-        setProducts([...products, response.data]);
-        // Xóa rỗng các ô input sau khi thêm thành công
+        const updatedProducts = [...products, response.data];
+        setProducts(updatedProducts);
+        dispatch(setTotalCount(updatedProducts.length));
         setNewProduct({
           name: "",
           description: "",
@@ -65,8 +134,11 @@ const ProductList = () => {
       axios
         .delete(`http://localhost:5000/products/${id}`)
         .then(() => {
-          // Lọc bỏ sản phẩm đã xóa khỏi state để UI cập nhật
-          setProducts(products.filter((product) => product.id !== id));
+          const updatedProducts = products.filter(
+            (product) => product.id !== id,
+          );
+          setProducts(updatedProducts);
+          dispatch(setTotalCount(updatedProducts.length)); // Cập nhật lại kho khi Xóa
         })
         .catch((err) => alert("Lỗi khi xóa sản phẩm!"));
     }

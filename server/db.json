@@ -79,6 +79,14 @@
       "price": "21.990.000",
       "currentPrice": "17.490.000",
       "image": "laptop10.png"
+    },
+    {
+      "name": "44444444g",
+      "description": "4efwdge",
+      "price": "500000",
+      "currentPrice": "40000",
+      "image": "laptop1.png",
+      "id": "vxAa6a7YykI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
